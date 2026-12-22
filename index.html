@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5e0b1e">
+<meta name="description" content="Mis apps: hábitos, juegos, gastos, crochet y ropa.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mis apps</title>
+<style>
+  :root {
+    --vinotinto: #5e0b1e;
+    --borgona: #800020;
+    --azul: #1f4e89;
+    --azul-osc: #0f2a4d;
+    --oro: #e8c36a;
+    --fondo: #14080d;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #fff;
+    -webkit-text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 0%, #800020aa, transparent 45%),
+      radial-gradient(circle at 100% 100%, #1f4e89aa, transparent 50%),
+      var(--fondo);
+    background-attachment: fixed;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: max(1.5rem, env(safe-area-inset-top)) 1rem 3rem; }
+  header { text-align: center; margin: 1rem 0 2rem; }
+  h1 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: -0.02em; }
+  h1 span { color: var(--oro); }
+  .saludo { color: #e9d3da; margin: 0.4rem 0 0; font-size: 1.05rem; }
+  .apps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .app {
+    display: flex; align-items: center; gap: 1rem; min-height: 110px;
+    padding: 1.1rem 1.2rem; border-radius: 20px; color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    border: 1px solid #ffffff22; box-shadow: 0 8px 24px #0006;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .app:hover, .app:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 30px #000a; outline: none; }
+  .app:focus-visible { box-shadow: 0 0 0 3px var(--oro); }
+  .icono { font-size: 2.6rem; width: 3.6rem; height: 3.6rem; display: grid; place-items: center; background: #ffffff1f; border-radius: 16px; flex: none; }
+  .app strong { display: block; font-size: 1.3rem; }
+  .app small { display: block; color: #ffffffd0; font-size: 0.92rem; margin-top: 0.15rem; }
+  .nota { display: block; color: var(--oro); font-size: 0.8rem; margin-top: 0.3rem; }
+  .habitos { --c1: #800020; --c2: #b0304f; }
+  .juegos  { --c1: #1f4e89; --c2: #3a7bd5; }
+  .gastos  { --c1: #5e0b1e; --c2: #1f4e89; }
+  .crochet { --c1: #7b1e3c; --c2: #c0587a; }
+  .ropa    { --c1: #232428; --c2: #6b5a2a; }
+  footer { text-align: center; color: #c9b3bb; font-size: 0.85rem; margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mis <span>apps</span></h1>
+    <p class="saludo" id="saludo">Hola, ¿qué quieres hacer hoy?</p>
+  </header>
+  <ul class="apps">
+    <li><a class="app habitos" href="https://rudygguer.github.io/seguimientos/">
+      <span class="icono" aria-hidden="true">🌱</span>
+      <span><strong>Hábitos</strong><small>Marca tus hábitos del día, rachas y premios.</small></span></a></li>
+    <li><a class="app juegos" href="https://rudygguer.github.io/seguimientos/minijuegos/">
+      <span class="icono" aria-hidden="true">🎮</span>
+      <span><strong>Juegos</strong><small>Minijuegos para un rato libre.</small></span></a></li>
+    <li><a class="app gastos" href="https://app-gastos-tw5q.onrender.com/">
+      <span class="icono" aria-hidden="true">💰</span>
+      <span><strong>Gastos</strong><small>Presupuesto por bolsillos y quincenas.</small>
+      <span class="nota">La primera vez del día puede tardar ~1 minuto en abrir.</span></span></a></li>
+    <li><a class="app crochet" href="https://rudygguer.github.io/Cro/">
+      <span class="icono" aria-hidden="true">🧶</span>
+      <span><strong>Crochet</strong><small>Patrones, pixel art y mosaico.</small></span></a></li>
+    <li><a class="app ropa" href="https://rudygguer.github.io/ropa/">
+      <span class="icono" aria-hidden="true">👔</span>
+      <span><strong>Ropa</strong><small>Combina los colores de tu ropa.</small></span></a></li>
+  </ul>
+  <footer>Toca una app para abrirla. En cada una, el botón 🏠 Inicio te trae de vuelta aquí.</footer>
+</main>
+<script>
+  const h = new Date().getHours()
+  document.getElementById('saludo').textContent =
+    (h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches') + ', ¿qué quieres hacer hoy?'
+</script>
+</body>
+</html>
